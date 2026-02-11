@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Oldtimerių galerija - klasikinių automobilių nuotraukos ir aprašymai.">
+  <title>Galerija · Oldtimeriai</title>
+  
+  <!-- Bootstrap 5.3.2 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" 
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="images/galerija-1920.jpg">
+</head>
+<body id="galerija-page">
+
+  <!-- Bootstrap Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" id="virsus">
+  <div class="container-fluid">
+    <a class="navbar-brand logo" href="index.html">
+      Oldtimeriai
+      <small class="d-block slogan" style="font-size: 0.7rem; color: var(--antrinis);">Širdyje visada jaunas</small>
+    </a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Pagrindinis</a></li>
+        <li class="nav-item"><a class="nav-link" href="apie.html">Apie</a></li>
+        <li class="nav-item"><a class="nav-link" href="galerija.html">Galerija</a></li>
+        <li class="nav-item"><a class="nav-link" href="anketa.html">Anketa ir Kontaktai</a></li>
+        <li class="nav-item"><a class="nav-link" href="zaidimas.html">Žaidimas</a></li>
+        <li class="nav-item"><a class="nav-link" href="nustatymai.html">Nustatymai</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  <!-- Main Container -->
+  <div class="container-fluid" style="margin-top: 80px;">
+    <div class="row g-4">
+      
+      <!-- Main Content -->
+      <main class="col-lg-8">
+        
+        <!-- Search Bar - Bootstrap Input Group -->
+        <div class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-5">
+                <input type="text" id="gallery-search-bar" class="form-control form-control-lg" placeholder="Ieškoti automobilių...">
+              </div>
+              <div class="col-md-4">
+                <select id="year-filter" class="form-select form-select-lg">
+                  <option value="">Filtruoti pagal metus</option>
+                  <option value="1980s">1980-1990 m.</option>
+                  <option value="1970s">1970-1979 m.</option>
+                  <option value="1960s">1960-1969 m.</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <!-- ============================================
+                     CSS SECRETS TECHNIKA #3: PARALLELOGRAM BUTTON
+                     Šaltinis: "CSS Secrets" Chapter 6 - User Experience
+                     Aprašymas: Lygiagretainio formos mygtukas
+                     Kodėl: Modernaus dizaino filter mygtukas
+                     ============================================ -->
+                <button class="btn-parallelogram w-100" id="filter-button" style="border: none; cursor: pointer;">Filtruoti</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Section -->
+        <section class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h2 class="card-title">Oldtimerių galerija</h2>
+            <p class="card-text">Čia rasite nuotraukas ir detales apie populiarius senovinius automobilius. Naudokite paiešką ir filtrą viršuje.</p>
+            
+            <!-- Error Alert -->
+            <div id="filter-error" class="alert alert-danger alert-dismissible fade" role="alert" hidden>
+              <strong>Klaida:</strong> <span class="error-text">Automobilių pagal nurodytą filtrą nerasta.</span>
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <!-- No Results -->
+            <div id="no-results" class="alert alert-secondary" role="status" hidden>
+              <span class="no-results-text">Pagal šį užklausos/filtro derinį automobilių nerasta.</span>
+            </div>
+            
+            <!-- ============================================
+                 CSS SECRETS TECHNIKA #2: BEVEL/CUTOUT CORNERS
+                 Šaltinis: "CSS Secrets" Chapter 2 - Backgrounds & Borders
+                 Aprašymas: Įstrižaini kampai galerijos kortelėms
+                 Kodėl: Išsiskiriantis dizainas, modernumas
+                 ============================================ -->
+            <!-- Gallery Grid - Bootstrap Grid + Bevel Corners -->
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-2" id="gallery-grid">
+              
+              <!-- Car Item 1 -->
+              <div class="col car-item" data-year="1980s">
+                <div class="card h-100 bg-dark text-light bevel-corners">
+                  <img src="images/1-galerija.jpg" class="card-img-top" alt="BMW E30" loading="lazy">
+                  <div class="card-body">
+                    <h3 class="card-title text-warning">BMW E30</h3>
+                    <p class="card-text">Legendinis modelis iš 1980-ųjų, žinomas dėl savo dizaino ir patikimumo.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Car Item 2 -->
+              <div class="col car-item" data-year="1970s">
+                <div class="card h-100 bg-dark text-light bevel-corners">
+                  <img src="images/2-galerija.jpg" class="card-img-top" alt="Mercedes-Benz W123" loading="lazy">
+                  <div class="card-body">
+                    <h3 class="card-title text-warning">Mercedes-Benz W123</h3>
+                    <p class="card-text">Ilgaamžis sedanas, populiarus dėl komforto ir patvarumo.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Car Item 3 -->
+              <div class="col car-item" data-year="1960s">
+                <div class="card h-100 bg-dark text-light bevel-corners">
+                  <img src="images/3-galerija.jpg" class="card-img-top" alt="Ford Mustang" loading="lazy">
+                  <div class="card-body">
+                    <h3 class="card-title text-warning">Ford Mustang</h3>
+                    <p class="card-text">Amerikietiška ikona su galingu varikliu ir stilinga išvaizda.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Car Item 4 -->
+              <div class="col car-item" data-year="1960s">
+                <div class="card h-100 bg-dark text-light bevel-corners">
+                  <img src="images/4-galerija.webp" class="card-img-top" alt="Jaguar E-Type" loading="lazy">
+                  <div class="card-body">
+                    <h3 class="card-title text-warning">Jaguar E-Type</h3>
+                    <p class="card-text">Vienas gražiausių visų laikų automobilių, su elegantišku dizainu.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Car Item 5 -->
+              <div class="col car-item" data-year="1970s">
+                <div class="card h-100 bg-dark text-light bevel-corners">
+                  <img src="images/5-galerija.jpg" class="card-img-top" alt="Volkswagen Beetle" loading="lazy">
+                  <div class="card-body">
+                    <h3 class="card-title text-warning">Volkswagen Beetle</h3>
+                    <p class="card-text">Ikoninis modelis iš 1970-ųjų, lengvas restauruoti ir ikoninis dizainas.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Car Item 6 -->
+              <div class="col car-item" data-year="1980s">
+                <div class="card h-100 bg-dark text-light bevel-corners">
+                  <img src="images/6-galerija.jpg" class="card-img-top" alt="Audi Quattro" loading="lazy">
+                  <div class="card-body">
+                    <h3 class="card-title text-warning">Audi Quattro</h3>
+                    <p class="card-text">Rally legenda iš 1980-ųjų, žinoma dėl visų varančių sistemų.</p>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+        
+      </main>
+
+      <!-- Sidebar -->
+      <aside class="col-lg-4">
+        
+        <!-- D.U.K. -->
+        <div class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h2 class="card-title">D.U.K.</h2>
+            <div class="accordion accordion-flush" id="accordionFAQ">
+              
+              <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed bg-dark text-light" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                    Kaip paruošti oldtimerį žiemai?
+                  </button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                  <div class="accordion-body">
+                    Plovimas, konservantas, akumuliatoriaus priežiūra, padangų slėgis, sausas garažas. Rekomenduojama naudoti specialius purškalus korozijai.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed bg-dark text-light" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                    Ar verta daryti „matching numbers" restauraciją?
+                  </button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                  <div class="accordion-body">
+                    Jei siekiama vertės ir autentiškumo – taip. „Matching numbers" reiškia, kad visi automobilio komponentai atitinka gamyklinius numerius. Tai didina kainą 20–50%.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed bg-dark text-light" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                    Kiek dažnai keisti alyvą klasikiniame automobilyje?
+                  </button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                  <div class="accordion-body">
+                    Rekomenduojama bent kartą per metus arba kas 5000–7000 km. Naudokite originalią alyvą, pvz., Castrol Classic.
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h3 class="card-title">Prisijunkite prie mūsų naujienlaiškio</h3>
+            <p class="card-text">Gaukite naujienas apie oldtimerių patarimus, renginius ir specialius pasiūlymus.</p>
+            <form action="#" method="post" id="newsletter-form">
+              <div class="mb-3">
+                <label for="sidebar-email" class="form-label">El. paštas:</label>
+                <input type="email" class="form-control" id="sidebar-email" placeholder="Įveskite savo el. paštą" required>
+              </div>
+              <button type="submit" class="btn btn-warning w-100">Prisijungti</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Naudingi resursai -->
+        <div class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h3 class="card-title">Naudingi resursai</h3>
+            <p>Čia rasite daugiau informacijos apie oldtimerius:</p>
+            <ul class="list-unstyled">
+              <li class="mb-2">▸ <a href="https://www.retroautoklubas.lt" target="_blank" class="text-warning">Retro Auto Klubas Lietuva</a></li>
+              <li class="mb-2">▸ <a href="https://www.oldtimerforum.com" target="_blank" class="text-warning">Oldtimer Forum</a></li>
+              <li class="mb-2">▸ <a href="https://www.autoplius.lt/oldtimer" target="_blank" class="text-warning">Autoplius.lt Oldtimeriai</a></li>
+              <li class="mb-2">▸ <a href="https://www.hagerty.com/valuation-tools" target="_blank" class="text-warning">Hagerty Vertinimo įrankis</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Mūsų komanda -->
+        <div class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h3 class="card-title">Mūsų komanda</h3>
+            <p>Mes esame aistringi oldtimerių entuziastai su 20+ metų patirtimi:</p>
+            <ul class="list-unstyled">
+              <li class="mb-3">
+                <strong class="text-warning">Jonas Petraitis</strong><br>
+                <small>Pagrindinis mechanikas, BMW restauracija. 15 metų patirtis.</small>
+              </li>
+              <li class="mb-3">
+                <strong class="text-warning">Ana Žukauskaitė</strong><br>
+                <small>Renginių koordinatorė, "Retro Vilnius".</small>
+              </li>
+              <li class="mb-3">
+                <strong class="text-warning">Petras Vaitkus</strong><br>
+                <small>Korozijos prevencija, Mercedes modeliai.</small>
+              </li>
+            </ul>
+            <div class="alert alert-warning" role="alert">
+              <small>Susisiekite per anketą!</small>
+            </div>
+          </div>
+        </div>
+        
+      </aside>
+      
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light py-4 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-8">
+          <h3 class="text-warning">Apie projektą</h3>
+          <p>Ši svetainė skirta klasikinių automobilių entuziastams. Rasite technikos patarimus, renginių informaciją ir galėsite registruotis į susitikimus.</p>
+          <p>&copy; 2025 · <a href="#virsus" class="text-warning text-decoration-none">Grįžti į viršų</a></p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="text-warning">Naudingos nuorodos</h3>
+          <ul class="list-unstyled">
+            <li><a href="https://www.classicandsportscar.com" target="_blank" class="text-light text-decoration-none">Classic & Sports Car</a></li>
+            <li><a href="https://www.hagerty.com" target="_blank" class="text-light text-decoration-none">Hagerty</a></li>
+            <li><a href="https://www.classiccarrestorationclub.com" target="_blank" class="text-light text-decoration-none">Classic Car Restoration</a></li>
+            <li><a href="https://bringatrailer.com" target="_blank" class="text-light text-decoration-none">Bring a Trailer</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" 
+          integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+
+  <script>
+    // Gallery Filter Logic
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('gallery-search-bar');
+      const yearFilter = document.getElementById('year-filter');
+      const filterButton = document.getElementById('filter-button');
+      const errorEl = document.getElementById('filter-error');
+      const noResultsEl = document.getElementById('no-results');
+
+      const normalize = (s) => (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+
+      function hideAllMessages() {
+        errorEl.hidden = true;
+        noResultsEl.hidden = true;
+        errorEl.classList.remove('show');
+      }
+
+      function showNoResults(message) {
+        noResultsEl.querySelector('.no-results-text').textContent = message;
+        noResultsEl.hidden = false;
+      }
+
+      function filterCars() {
+        hideAllMessages();
+        
+        const query = normalize(searchInput.value);
+        const selectedYear = yearFilter.value || '';
+        const carItems = document.querySelectorAll('.car-item');
+
+        let shown = 0;
+        carItems.forEach(item => {
+          const title = normalize(item.querySelector('.card-title').textContent);
+          const description = normalize(item.querySelector('.card-text').textContent);
+          const itemYear = item.getAttribute('data-year') || '';
+
+          const matchesText = !query || title.includes(query) || description.includes(query);
+          const matchesYear = !selectedYear || (itemYear === selectedYear);
+          const matches = matchesText && matchesYear;
+
+          item.style.display = matches ? 'block' : 'none';
+          if (matches) shown++;
+        });
+
+        if (shown === 0) {
+          const searchTerm = searchInput.value.trim();
+          const yearLabel = yearFilter.options[yearFilter.selectedIndex].text || '';
+          const parts = [];
+          if (searchTerm) parts.push(`"${searchTerm}"`);
+          if (yearLabel && selectedYear) parts.push(yearLabel);
+          const msg = parts.length ? `Automobilių pagal kriterijus ${parts.join(' ir ')} nerasta.` : 'Pagal šį užklausos/filtro derinį automobilių nerasta.';
+          showNoResults(msg);
+        }
+      }
+
+      filterButton.addEventListener('click', filterCars);
+      searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); filterCars(); }});
+      yearFilter.addEventListener('change', filterCars);
+      
+      let filterTimeout;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(filterTimeout);
+        filterTimeout = setTimeout(filterCars, 300);
+      });
+    });
+
+    // Newsletter
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('sidebar-email').value.trim();
+      if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('Ačiū! Jūs prisijungėte prie naujienlaiškio.');
+        document.getElementById('sidebar-email').value = '';
+      }
+    });
+
+    // Fade-in
+    const faders = document.querySelectorAll('.fade-in');
+    const checkFaders = () => {
+      faders.forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight - 50) el.classList.add('visible'); });
+    };
+    window.addEventListener('scroll', checkFaders);
+    window.addEventListener('load', checkFaders);
+    checkFaders();
+
+    // Smooth scroll
+    document.querySelectorAll('a[href="#virsus"]').forEach(link => {
+      link.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    });
+  </script>
+<!-- Custom JavaScript -->
+<script src="page-transitions.js"></script>
+</body>
+</html>

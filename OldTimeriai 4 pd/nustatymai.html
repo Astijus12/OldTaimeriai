@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nustatymai · Oldtimeriai</title>
+  
+  <!-- Bootstrap 5.3.2 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" 
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="nustatymai-page">
+
+  <!-- Bootstrap Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" id="virsus">
+    <div class="container-fluid">
+      <a class="navbar-brand logo" href="index.html">
+        Oldtimeriai
+        <small class="d-block slogan" style="font-size: 0.7rem; color: var(--antrinis);">Širdyje visada jaunas</small>
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Pagrindinis</a></li>
+          <li class="nav-item"><a class="nav-link" href="apie.html">Apie</a></li>
+          <li class="nav-item"><a class="nav-link" href="galerija.html">Galerija</a></li>
+          <li class="nav-item"><a class="nav-link" href="anketa.html">Anketa ir Kontaktai</a></li>
+          <li class="nav-item"><a class="nav-link" href="zaidimas.html">Žaidimas</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="nustatymai.html">Nustatymai</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="container-fluid" style="margin-top: 80px;">
+    <div class="row justify-content-center">
+      
+      <!-- Main Content -->
+      <main class="col-lg-8">
+        
+        <!-- Nustatymai Form -->
+        <section class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h1 class="card-title"> Nustatymai</h1>
+            <p class="text-muted mb-4">Pritaikykite svetainę pagal savo poreikius. Nustatymai išsaugomi jūsų naršyklėje.</p>
+            
+            <form id="settings-form">
+              
+              <!-- Tema -->
+              <div class="mb-4">
+                <label for="theme" class="form-label">
+                  <h3 class="fs-5 text-warning mb-2"> Tema</h3>
+                </label>
+                <select class="form-select form-select-lg" id="theme" name="theme">
+                  <option value="dark"> Tamsi (Naktinis režimas)</option>
+                  <option value="light"> Šviesi (Dienos režimas)</option>
+                </select>
+                <div class="form-text">Pasirinkite tamsų arba šviesų režimą</div>
+              </div>
+
+              <hr class="my-4">
+
+              <!-- Antraščių spalva -->
+              <div class="mb-4">
+                <label for="heading-color" class="form-label">
+                  <h3 class="fs-5 text-warning mb-2"> Antraščių spalva</h3>
+                </label>
+                <div class="row g-3 align-items-center">
+                  <div class="col-md-8">
+                    <input type="color" class="form-control form-control-color" id="heading-color" 
+                           value="#eab308" title="Pasirinkite spalvą">
+                  </div>
+                  <div class="col-md-4">
+                    <div class="alert alert-secondary mb-0 py-2 text-center">
+                      <small>Dabartinė: <strong id="color-preview">#eab308</strong></small>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-text">Pasirinkite pagrindinę akcento spalvą (antraštės, mygtukai)</div>
+              </div>
+
+              <hr class="my-4">
+
+              <!-- Antraščių dydis -->
+              <div class="mb-4">
+                <label for="heading-size" class="form-label">
+                  <h3 class="fs-5 text-warning mb-2"> Antraščių dydis</h3>
+                </label>
+                <div class="row g-3 align-items-center">
+                  <div class="col-md-8">
+                    <input type="range" class="form-range" id="heading-size" 
+                           min="80" max="150" step="5" value="100">
+                  </div>
+                  <div class="col-md-4">
+                    <div class="alert alert-secondary mb-0 py-2 text-center">
+                      <strong id="size-value">100%</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-text">Padidinkite arba sumažinkite antraščių dydį (80% - 150%)</div>
+              </div>
+
+              <hr class="my-4">
+
+              <!-- Pavyzdinė antraštė -->
+              <div class="alert alert-info">
+                <h4 class="mb-2"> Peržiūra</h4>
+                <p class="mb-1"><small>Pakeitimai matomi iš karto. Išsaugokite nustatymus paspausdami mygtuką žemiau.</small></p>
+              </div>
+
+              <!-- Form Actions -->
+              <div class="d-grid gap-3 d-md-flex justify-content-md-start">
+                <button type="submit" class="btn btn-warning btn-lg px-5">
+                   Išsaugoti nustatymus
+                </button>
+                <button type="button" class="btn btn-secondary btn-lg px-5" id="reset-settings">
+                   Atstatyti numatytuosius
+                </button>
+              </div>
+              
+            </form>
+          </div>
+        </section>
+
+        <!-- Papildoma informacija -->
+        <section class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h2 class="card-title"> Apie nustatymus</h2>
+            
+            <h3 class="text-warning mt-4">Kaip veikia?</h3>
+            <ul>
+              <li><strong>Tema:</strong> Pakeičia fono, teksto ir kortelių spalvas į šviesų arba tamsų režimą.</li>
+              <li><strong>Antraščių spalva:</strong> Pakeičia visų antraščių, mygtukų ir akcentų spalvą.</li>
+              <li><strong>Antraščių dydis:</strong> Padidina arba sumažina visų antraščių dydį procentais.</li>
+            </ul>
+
+            <h3 class="text-warning mt-4">Duomenų saugojimas</h3>
+            <p>Jūsų nustatymai išsaugomi <strong>localStorage</strong> - tai reiškia, kad:</p>
+            <ul>
+              <li> Nustatymai lieka net uždarius naršyklę</li>
+              <li> Veikia visose svetainės puslapiuose</li>
+              <li> Duomenys saugomi tik jūsų kompiuteryje</li>
+              <li> Išvalę naršyklės duomenis prarasite nustatymus</li>
+            </ul>
+
+            <div class="alert alert-warning mt-3">
+              <strong>Pastaba:</strong> Nustatymai taikomi tik šioje naršyklėje ir įrenginyje.
+            </div>
+          </div>
+        </section>
+        
+      </main>
+      
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light py-4 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-8">
+          <h3 class="text-warning">Apie projektą</h3>
+          <p>Ši svetainė skirta klasikinių automobilių entuziastams.</p>
+          <p>&copy; 2025 · <a href="#virsus" class="text-warning text-decoration-none">Grįžti į viršų</a></p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="text-warning">Naudingos nuorodos</h3>
+          <ul class="list-unstyled">
+            <li><a href="https://www.classicandsportscar.com" target="_blank" class="text-light text-decoration-none">Classic & Sports Car</a></li>
+            <li><a href="https://www.hagerty.com" target="_blank" class="text-light text-decoration-none">Hagerty</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" 
+          integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  
+<!-- Custom JavaScript -->
+<script src="page-transitions.js"></script>
+
+</body>
+</html>

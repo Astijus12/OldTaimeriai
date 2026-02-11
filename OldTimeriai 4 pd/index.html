@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Oldtimerių gidas - klasikinių automobilių entuziastams. Renginiai, restauracijos patarimai ir bendruomenė.">
+  <title>Pagrindinis · Oldtimeriai</title>
+  
+  <!-- BOOTSTRAP CDN: 5.3.2 iš CDN, integrity = saugumo hashą -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" 
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  
+  <!-- CUSTOM CSS: Bootstrap override + CSS Secrets technikos + Fono nuotraukos -->
+  <link rel="stylesheet" href="style.css">
+  <!-- PRELOAD: Fono nuotrauka kraunama anksčiau = greičiau -->
+  <link rel="preload" as="image" href="images/index-1920.jpg">
+</head>
+<!-- BODY: id="index-page" = CSS tvarko fono nuotrauką (style.css) -->
+<body id="index-page">
+
+  <!-- NAVBAR: fixed-top = prisikabina viršuje, navbar-expand-lg = responsive nuo 992px -->
+ <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" id="virsus">
+  <div class="container-fluid">
+    <a class="navbar-brand logo" href="index.html">
+      Oldtimeriai
+      <small class="d-block slogan" style="font-size: 0.7rem; color: var(--antrinis);">Širdyje visada jaunas</small>
+    </a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Pagrindinis</a></li>
+        <li class="nav-item"><a class="nav-link" href="apie.html">Apie</a></li>
+        <li class="nav-item"><a class="nav-link" href="galerija.html">Galerija</a></li>
+        <li class="nav-item"><a class="nav-link" href="anketa.html">Anketa ir Kontaktai</a></li>
+        <li class="nav-item"><a class="nav-link" href="zaidimas.html">Žaidimas</a></li>
+        <li class="nav-item"><a class="nav-link" href="nustatymai.html">Nustatymai</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <!-- CONTAINER: container-fluid = 100% plotis, row = eilutė, g-4 = gap 1.5rem -->
+  <div class="container-fluid" style="margin-top: 80px;">
+    <div class="row g-4">
+      
+      <!-- MAIN: col-lg-8 = 8/12 plotis nuo 992px, pilnas plotis <992px -->
+      <main class="col-lg-8">
+        
+        <!-- ============================================
+             CSS SECRETS TECHNIKA #1: STRIPED BACKGROUND
+             Šaltinis: "CSS Secrets" Chapter 2 - Backgrounds & Borders
+             Aprašymas: Dryžuotas fonas su linear-gradient (45° kampas)
+             Kodėl: Sukuria vizualų gylį ir šiuolaikiškumą
+             ============================================ -->
+        <!-- Hero Section - Bootstrap Grid + CSS Secrets Striped BG -->
+        <section id="hero" class="card shadow-lg mb-4 fade-in striped-bg">
+          <div class="card-body">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <h1 class="card-title">Senų automobilių gidas</h1>
+                <p class="card-text">Senoviniai automobiliai – daugiau nei transportas. Jie liudija technikos, dizaino ir visuomenės raidą. Klasikiniai automobiliai ne tik džiugina akį, bet ir atspindi istoriją, kurią galime patirti kiekviename jų detalyje.</p>
+              </div>
+              <div class="col-md-6">
+                <h2>Renginiai ir bendruomenė</h2>
+                <p>Lietuvoje vyksta daugybė „oldtimerių" renginių: <strong>„Retro Vilnius"</strong>, <strong>„Klasika Biržuose"</strong>, <strong>„Rally Classic"</strong>. Šie renginiai sujungia entuziastus, kurie dalijasi savo aistra senoviniams automobiliams ir tobulina savo technines žinias.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Top 3 klasikos modeliai -->
+        <section class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h2 class="card-title">Top 3 klasikos modeliai</h2>
+            <ol class="list-group list-group-numbered list-group-flush">
+              <li class="list-group-item bg-transparent text-light">BMW E30 – legendinis 80-ųjų vidurio sedanas, kuris tapo simboliu</li>
+              <li class="list-group-item bg-transparent text-light">Mercedes-Benz W123 – viena populiariausių Mercedes modelių, garsi ilgaamžiškumu ir komfortu</li>
+              <li class="list-group-item bg-transparent text-light">BMW E36 – stilingas ir dinamiškas modelis, kuris užkariavo automobilių mėgėjų širdis</li>
+            </ol>
+            <!-- ALERT: alert-warning = geltona, role="alert" = accessibility -->
+            <div class="alert alert-warning mt-3" role="alert">
+              <strong>Pastaba:</strong> Subjektyvus sąrašas – atspindi populiariausius modelius Europoje. Kiekvienas modelis turi savo istoriją ir ypatingas savybes, kurias pamėgo klasikiniai automobilių entuziastai.
+            </div>
+          </div>
+        </section>
+
+        <!-- TABLE: table-responsive = horizontal scroll mobile, table-striped = dryžuotos eilutės -->
+        <section class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h2 class="card-title">Modelių palyginimas</h2>
+            <div class="table-responsive">
+              <!-- table-dark = tamsus stilius, table-hover = hover efektas -->
+              <table class="table table-dark table-striped table-hover">
+                <thead class="table-warning">
+                  <tr>
+                    <th scope="col">Modelis</th>
+                    <th scope="col">Metai</th>
+                    <th scope="col">Variklis</th>
+                    <th scope="col">Kėbulas</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">BMW E30 325i</th>
+                    <td>1985–1991</td>
+                    <td>2.5 l I6 benzinas</td>
+                    <td>Sedanas/Kupė</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">MB W123 240D</th>
+                    <td>1976–1985</td>
+                    <td>2.4 l I4 dyzelis</td>
+                    <td>Sedanas/Universalas</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">BMW E36 328i</th>
+                    <td>1994–1999</td>
+                    <td>2.8 l I6 benzinas</td>
+                    <td>Sedanas/Kupė</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CAROUSEL: data-bs-ride="carousel" = auto-play, data-bs-slide-to = slide numeris -->
+        <section class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h2 class="card-title">Akimirkos iš renginių</h2>
+            <div id="carouselEvents" class="carousel slide" data-bs-ride="carousel">
+              <!-- Indicators (taškai apačioje) -->
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselEvents" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselEvents" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselEvents" data-bs-slide-to="2" aria-label="Slide 3"></button>
+              </div>
+              <div class="carousel-inner rounded">
+                <div class="carousel-item active">
+                  <img src="images/1 renginys.jpg" class="d-block w-100" alt="Oldtimerių renginys" loading="lazy">
+                  <div class="carousel-caption d-none d-md-block">
+                    <h5>Renginys 1</h5>
+                    <p>Klasikiniai automobiliai susirinkę aikštėje</p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img src="images/2 renginys.jpg" class="d-block w-100" alt="Klasikinių automobilių paroda" loading="lazy">
+                  <div class="carousel-caption d-none d-md-block">
+                    <h5>Renginys 2</h5>
+                    <p>Entuziastai prie savo transporto</p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img src="images/3 renginys.jpg" class="d-block w-100" alt="Retro automobilių važiavimas" loading="lazy">
+                  <div class="carousel-caption d-none d-md-block">
+                    <h5>Renginys 3</h5>
+                    <p>Senoviniai automobiliai kelyje</p>
+                  </div>
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#carouselEvents" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Ankstesnis</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#carouselEvents" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Kitas</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Istoriniai faktai -->
+        <section class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h2 class="card-title">Istoriniai faktai apie oldtimerius</h2>
+            <p>Senoviniai automobiliai turi turtingą istoriją, kuri siekia XX a. pradžią. Štai keletas įdomių faktų:</p>
+            <ul class="list-unstyled">
+              <li class="mb-2">▸ Pirmasis masiškai gaminamas automobilis buvo <strong>Ford Model T</strong> (1908–1927 m.), kuris pakeitė pasaulį ir padarė automobilius prieinamus visiems.</li>
+              <li class="mb-2">▸ <strong>Mercedes-Benz 300 SL Gullwing</strong> (1954 m.) buvo pirmasis automobilis su tiesioginiu kuro įpurštimu, pasiekęs 160 km/h greitį.</li>
+              <li class="mb-2">▸ Lietuvoje oldtimerių kultūra prasidėjo 1990-aisiais, o dabar yra daugiau nei 500 registruotų klasikinių automobilių entuziastų klubų narių.</li>
+              <li class="mb-2">▸ Klasikiniai automobiliai dažnai vertinami kaip investicija – kai kurie modeliai, pvz., Ferrari 250 GTO, kainuoja milijonus eurų.</li>
+            </ul>
+            <div class="alert alert-info" role="alert">
+              <strong>Įdomu:</strong> Šie faktai rodo, kaip oldtimeriai ne tik transporto priemonės, bet ir kultūros paveldas.
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================
+             CSS SECRETS TECHNIKA #2: BEVEL/CUTOUT CORNERS
+             Šaltinis: "CSS Secrets" Chapter 2 - Backgrounds & Borders
+             Aprašymas: Įstrižaini kampai su clip-path
+             Kodėl: Išsiskiriantis dizainas, modernumas
+             ============================================ -->
+        <!-- Rekomenduojami renginiai - Bootstrap Grid + Bevel Corners -->
+        <section class="card shadow-lg mb-4 fade-in bevel-corners">
+          <div class="card-body">
+            <div class="row g-4">
+              <div class="col-md-7">
+                <h2 class="card-title">Rekomenduojami renginiai 2025 m.</h2>
+                <p>Nepraleiskite šių oldtimerių renginių Lietuvoje ir užsienyje:</p>
+                <ul>
+                  <li><strong>Retro Vilnius</strong> (gegužė, Vilnius): Paroda ir važiavimai senoviniais automobiliais.</li>
+                  <li><strong>Klasika Biržuose</strong> (liepa, Biržai): Tarptautinis festivalis su daugiau nei 200 dalyvių.</li>
+                  <li><strong>Rally Classic</strong> (rugpjūtis, Kaunas): Greičio varžybos klasikiniais modeliais.</li>
+                </ul>
+              </div>
+              <div class="col-md-5">
+                <h3>Kaip prisijungti?</h3>
+                <p>Registruokitės per mūsų anketą (nuoroda meniu). Dalyvavimas kainuoja nuo 20 €, o renginiai suburia šimtus entuziastų.</p>
+                <!-- ============================================
+                     CSS SECRETS TECHNIKA #3: PARALLELOGRAM BUTTON
+                     Šaltinis: "CSS Secrets" Chapter 6 - User Experience
+                     Aprašymas: Lygiagretainio formos mygtukas su skew transform
+                     Kodėl: Dinamiškas, modernaus dizaino mygtukas
+                     Spalva: Geltona su juodu tekstu (inline stilius)
+                     ============================================ -->
+                <a href="anketa.html" class="btn-parallelogram d-block text-center text-decoration-none" style="color: #1a1a1a !important;">Daugiau apie renginius</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Kodėl verta įsigyti -->
+        <section class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h2 class="card-title">Kodėl verta įsigyti klasikinį automobilį?</h2>
+            <p>Klasikiniai automobiliai siūlo unikalią patirtį, kurią sunku rasti moderniuose modeliuose. Štai pagrindinės priežastys:</p>
+            <ul>
+              <li><strong>Nostalgija ir emocijos</strong>: Važiavimas senoviniu automobiliu grąžina į praeitį ir sukelia nepakartojamas emocijas.</li>
+              <li><strong>Investicija</strong>: Kai kurie modeliai, pvz., BMW E30, kasmet didėja verte 10–20%.</li>
+              <li><strong>Unikalus dizainas ir mechanika</strong>: Rankinis valdymas, mechaniniai pavarų dėžės ir autentiškos detalės suteikia tikrą vairavimo malonumą.</li>
+              <li><strong>Bendruomenė</strong>: Prisijunkite prie klubų ir renginių, kur galėsite dalintis žiniomis su kitais entuziastais.</li>
+              <li><strong>Restauracijos hobis</strong>: Restauravimas tampa kūrybiniu procesu, kuris moko techninių įgūdžių.</li>
+            </ul>
+            <div class="alert alert-success" role="alert">
+              <strong>Patarimas:</strong> Jei ieškote pirmojo oldtimerio, pradėkite nuo prieinamesnių modelių kaip VW Beetle ar Fiat 500.
+            </div>
+          </div>
+        </section>
+        
+      </main>
+
+      <!-- SIDEBAR: col-lg-4 = 4/12 plotis nuo 992px, žemyn <992px -->
+      <aside class="col-lg-4">
+        
+        <!-- ACCORDION: data-bs-toggle="collapse" tvarko atidarymo logiką -->
+        <div class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h2 class="card-title">Populiariausi restauracijos patarimai</h2>
+            <div class="accordion accordion-flush" id="accordionTips">
+              
+              <!-- Accordion Item: data-bs-parent="#accordionTips" = uždaro kitus -->
+              <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                  <!-- data-bs-target="#collapseOne" siejasi su div id -->
+                  <button class="accordion-button collapsed bg-dark text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                    Kaip pasiruošti oldtimerį žiemai
+                  </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionTips">
+                  <div class="accordion-body">
+                    <p>Žiemos sezonas yra iššūkis kiekvienam oldtimeriui. Štai pagrindiniai žingsniai:</p>
+                    <ul>
+                      <li>Nuvalykite automobilį nuo druskos ir purvo</li>
+                      <li>Patikrinkite antifrizo koncentraciją</li>
+                      <li>Užpildykite degalų baką ir pridėkite stabilizatoriaus</li>
+                      <li>Atjunkite akumuliatorių arba naudokite palaikymo įkroviklį</li>
+                      <li>Pakelkite automobilį ant stovų, kad nedeformuotųsi padangos</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Accordion Item 2 -->
+              <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed bg-dark text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                    Senovinių automobilių restauracija: pradedantiesiems
+                  </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionTips">
+                  <div class="accordion-body">
+                    <p>Restauracija gali atrodyti sudėtinga, bet pradėti galima paprastai:</p>
+                    <ul>
+                      <li>Pradėkite nuo vizualios apžiūros ir fotografavimo</li>
+                      <li>Sukurkite darbų planą ir biudžetą</li>
+                      <li>Pirmiausia pašalinkite rūdis ir atlikite kėbulo darbus</li>
+                      <li>Surinkite informaciją apie jūsų modelį forumuose</li>
+                      <li>Nesiskubinkite – geriau atlikti darbą kokybiškai</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Accordion Item 3 -->
+              <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed bg-dark text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                    Pagrindiniai patarimai apie korozijos prevenciją
+                  </button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionTips">
+                  <div class="accordion-body">
+                    <p>Korozija yra didžiausias oldtimerių priešas. Apsaugokite savo automobilį:</p>
+                    <ul>
+                      <li>Reguliariai plaukite automobilio apačią, ypač žiemą</li>
+                      <li>Naudokite antikorozinę dangą durų ir slenksčių viduje</li>
+                      <li>Laikykite automobilį sausoje ir vėdinamoje vietoje</li>
+                      <li>Nedelsiant taisykite net mažus dažų pažeidimus</li>
+                      <li>Tikrinkite drenažo angas ir valykite jas nuo nešvarumų</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Accordion Item 4 -->
+              <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed bg-dark text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                    Kodėl verta rinktis originalias detales?
+                  </button>
+                </h2>
+                <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionTips">
+                  <div class="accordion-body">
+                    <p>Originalios detalės yra investicija į automobilio vertę:</p>
+                    <ul>
+                      <li>Išlaiko automobilio autentiškumą ir kolekcinę vertę</li>
+                      <li>Geresnė kokybė nei daugelis replikų</li>
+                      <li>Tikslus pritaikymas be papildomų modifikacijų</li>
+                      <li>Didesnis pirkėjų susidomėjimas pardavimo atveju</li>
+                      <li>Kai kuriais atvejais geresnė ilgaamžiškumas</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Accordion Item 5 -->
+              <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed bg-dark text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive">
+                    Klasikinių automobilių priežiūra: patarimai ekspertų
+                  </button>
+                </h2>
+                <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionTips">
+                  <div class="accordion-body">
+                    <p>Ekspertai rekomenduoja reguliarią priežiūrą:</p>
+                    <ul>
+                      <li>Keiskite alyvą kas 3000-5000 km arba kartą per metus</li>
+                      <li>Tikrinkite stabdžių skysčio būklę kas 6 mėnesius</li>
+                      <li>Reguliariai leiskite varikliui įšilti ir pavažiuokite</li>
+                      <li>Laikykite detalizuotą priežiūros dienoraštį</li>
+                      <li>Konsultuokitės su specializuotais mechanikais</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+
+        <!-- NEWSLETTER FORM: novalidate būtų, jei custom validacija -->
+        <div class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h3 class="card-title">Prisijunkite prie mūsų naujienlaiškio</h3>
+            <p class="card-text">Gaukite naujienas apie renginius, patarimus ir specialius pasiūlymus.</p>
+            <form action="#" method="post" id="newsletter-form">
+              <div class="mb-3">
+                <!-- form-label, form-control = Bootstrap form klasės -->
+                <label for="sidebar-email" class="form-label">El. paštas:</label>
+                <input type="email" class="form-control" id="sidebar-email" name="email" placeholder="Įveskite savo el. paštą" required>
+              </div>
+              <button type="submit" class="btn btn-warning w-100">Prisijungti</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Naudingi resursai -->
+        <div class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h3 class="card-title">Naudingi resursai</h3>
+            <p class="card-text">Čia rasite daugiau informacijos apie oldtimerius:</p>
+            <ul class="list-unstyled">
+              <li class="mb-2">▸ <a href="https://www.retroautoklubas.lt" target="_blank" rel="noopener noreferrer" class="text-warning">Retro Auto Klubas Lietuva</a></li>
+              <li class="mb-2">▸ <a href="https://www.oldtimerforum.com" target="_blank" rel="noopener noreferrer" class="text-warning">Oldtimer Forum</a></li>
+              <li class="mb-2">▸ <a href="https://www.autoplius.lt/oldtimer" target="_blank" rel="noopener noreferrer" class="text-warning">Autoplius.lt Oldtimeriai</a></li>
+              <li class="mb-2">▸ <a href="https://www.hagerty.com/valuation-tools" target="_blank" rel="noopener noreferrer" class="text-warning">Hagerty Vertinimo įrankis</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Mūsų komanda -->
+        <div class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h3 class="card-title">Mūsų komanda</h3>
+            <p>Mes esame aistringi oldtimerių entuziastai su 20+ metų patirtimi. Susipažinkite:</p>
+            <ul class="list-unstyled">
+              <li class="mb-3">
+                <strong class="text-warning">Jonas Petraitis</strong><br>
+                <small>Pagrindinis mechanikas, specializuojasi BMW restauracijoje. 15 metų patirtis.</small>
+              </li>
+              <li class="mb-3">
+                <strong class="text-warning">Ana Žukauskaitė</strong><br>
+                <small>Dizaino ir renginių koordinatorė, organizuoja "Retro Vilnius".</small>
+              </li>
+              <li class="mb-3">
+                <strong class="text-warning">Petras Vaitkus</strong><br>
+                <small>Ekspertas korozijos prevencijai, dirbo su Mercedes modeliais.</small>
+              </li>
+            </ul>
+            <div class="alert alert-warning" role="alert">
+              <small>Susisiekite su mumis per anketą – padėsime su Jūsų projektu!</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Priežiūros grafikas -->
+        <div class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h3 class="card-title">Priežiūros grafikas</h3>
+            <p><strong>Kas 3 mėnesius:</strong></p>
+            <ul class="mb-3">
+              <li>Stabdžių ir padangų patikra</li>
+              <li>Skysčių lygio tikrinimas</li>
+            </ul>
+            <p><strong>Kas 6 mėnesius:</strong></p>
+            <ul class="mb-3">
+              <li>Alyvos ir filtro keitimas</li>
+              <li>Antifrizo patikra</li>
+            </ul>
+            <p><strong>Kasmet:</strong></p>
+            <ul>
+              <li>Pilna techninė apžiūra</li>
+              <li>Korozijos prevencija</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Kainos orientyrai -->
+        <div class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h3 class="card-title">Kainos orientyrai</h3>
+            <p><strong>Populiarūs modeliai Lietuvoje:</strong></p>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item bg-dark text-light d-flex justify-content-between">
+                <span>BMW E30:</span>
+                <strong class="text-warning">5000–15000 €</strong>
+              </li>
+              <li class="list-group-item bg-dark text-light d-flex justify-content-between">
+                <span>Mercedes W123:</span>
+                <strong class="text-warning">3000–12000 €</strong>
+              </li>
+              <li class="list-group-item bg-dark text-light d-flex justify-content-between">
+                <span>VW Beetle:</span>
+                <strong class="text-warning">4000–10000 €</strong>
+              </li>
+              <li class="list-group-item bg-dark text-light d-flex justify-content-between">
+                <span>Fiat 500:</span>
+                <strong class="text-warning">5000–15000 €</strong>
+              </li>
+            </ul>
+            <small class="text-muted d-block mt-2">Kainos priklauso nuo būklės ir restauracijos lygio.</small>
+          </div>
+        </div>
+        
+      </aside>
+      
+    </div>
+  </div>
+
+  <!-- FOOTER: py-4 = padding Y-axis 1.5rem, mt-5 = margin-top 3rem -->
+  <footer class="bg-dark text-light py-4 mt-5">
+    <div class="container">
+      <!-- g-4 = gap 1.5rem tarp stulpelių -->
+      <div class="row g-4">
+        <div class="col-md-8">
+          <h3 class="text-warning">Apie projektą</h3>
+          <p>Ši svetainė skirta klasikinių automobilių entuziastams. Rasite technikos patarimus, renginių informaciją ir galėsite registruotis į susitikimus. Mūsų tikslas – sukurti bendruomenę, kuri pasidalytų savo aistra ir žiniomis apie senovinius automobilius.</p>
+          <p>&copy; 2025 · <a href="#virsus" class="text-warning text-decoration-none">Grįžti į viršų</a></p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="text-warning">Naudingos nuorodos</h3>
+          <ul class="list-unstyled">
+            <li><a href="https://www.hagerty.com" target="_blank" rel="noopener noreferrer" class="text-light text-decoration-none">Hagerty</a></li>
+            <li><a href="https://bringatrailer.com" target="_blank" rel="noopener noreferrer" class="text-light text-decoration-none">Bring a Trailer</a></li>
+            <li><a href="https://www.classiccarrestorationclub.com" target="_blank" rel="noopener noreferrer" class="text-light text-decoration-none">Classic Car Restoration</a></li>
+            <li><a href="https://www.classiccarclub.org" target="_blank" rel="noopener noreferrer" class="text-light text-decoration-none">Classic Car Club</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOOTSTRAP JS: Valdo navbar, carousel, accordion, modals, tooltips -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" 
+          integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+
+  <script>
+    // NEWSLETTER: email validacija su regex
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emailInput = document.getElementById('sidebar-email');
+      const email = emailInput.value.trim();
+      if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('Ačiū! Jūs prisijungėte prie naujienlaiškio.');
+        emailInput.value = '';
+      } else {
+        alert('Prašome įvesti galiojantį el. pašto adresą.');
+      }
+    });
+
+    // FADE-IN: Elementai su .fade-in klasė pamažu pasirodo scrollinant
+    const faders = document.querySelectorAll('.fade-in');
+    const checkFaders = () => {
+      faders.forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 50) {
+          el.classList.add('visible'); // CSS tvarko opacity ir transform
+        }
+      });
+    };
+    window.addEventListener('scroll', checkFaders);
+    window.addEventListener('load', checkFaders);
+    checkFaders();
+
+    // SMOOTH SCROLL: Mygtukas "Grįžti į viršų" su smooth efektu
+    document.querySelectorAll('a[href="#virsus"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+<!-- Custom JavaScript -->
+<script src="page-transitions.js"></script>
+</body>
+</html>

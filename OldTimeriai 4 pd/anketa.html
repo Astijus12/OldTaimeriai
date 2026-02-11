@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anketa ir Kontaktai · Oldtimeriai</title>
+  
+  <!-- Bootstrap 5.3.2 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" 
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="images/anketa-1920.jpg">
+</head>
+<body id="anketa-page">
+
+  <!-- Bootstrap Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" id="virsus">
+  <div class="container-fluid">
+    <a class="navbar-brand logo" href="index.html">
+      Oldtimeriai
+      <small class="d-block slogan" style="font-size: 0.7rem; color: var(--antrinis);">Širdyje visada jaunas</small>
+    </a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Pagrindinis</a></li>
+        <li class="nav-item"><a class="nav-link" href="apie.html">Apie</a></li>
+        <li class="nav-item"><a class="nav-link" href="galerija.html">Galerija</a></li>
+        <li class="nav-item"><a class="nav-link" href="anketa.html">Anketa ir Kontaktai</a></li>
+        <li class="nav-item"><a class="nav-link" href="zaidimas.html">Žaidimas</a></li>
+        <li class="nav-item"><a class="nav-link" href="nustatymai.html">Nustatymai</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <!-- Main Container -->
+  <div class="container-fluid" style="margin-top: 80px;">
+    <div class="row g-4">
+      
+      <!-- Main Content -->
+      <main class="col-lg-8">
+        
+        <!-- Užsakymo forma -->
+        <section class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h1 class="card-title">Užsakymo forma</h1>
+            <p class="text-muted">Užpildykite formą žemiau. Laukai pažymėti <span class="text-danger">*</span> yra privalomi.</p>
+            
+            <!-- ============================================
+                 BOOTSTRAP FORM
+                 ============================================ -->
+            <form id="order-form" novalidate class="needs-validation">
+              
+              <!-- Asmens duomenys fieldset -->
+              <fieldset class="border border-secondary rounded p-4 mb-4">
+                <legend class="text-warning fw-bold fs-5 px-2">Asmens duomenys</legend>
+                
+                <!-- Vardas -->
+                <div class="mb-3">
+                  <label for="vardas" class="form-label">
+                    Vardas <span class="text-danger">*</span>
+                  </label>
+                  <input 
+                    type="text" 
+                    class="form-control form-control-lg" 
+                    id="vardas" 
+                    name="vardas" 
+                    placeholder="Įveskite savo vardą" 
+                    required 
+                    minlength="2" 
+                    maxlength="50"
+                    pattern="[A-Za-zĄČĘĖĮŠŲŪŽąčęėįšųūž\s-]+"
+                  />
+                  <div class="form-text">Mažiausiai 2 simboliai, tik raidės</div>
+                  <div class="invalid-feedback">Prašome įvesti vardą (mažiausiai 2 raidės)</div>
+                  <div class="valid-feedback">Atrodo gerai!</div>
+                </div>
+
+                <!-- Pavardė -->
+                <div class="mb-3">
+                  <label for="pavarde" class="form-label">Pavardė</label>
+                  <input 
+                    type="text" 
+                    class="form-control form-control-lg" 
+                    id="pavarde" 
+                    name="pavarde" 
+                    placeholder="Įveskite savo pavardę" 
+                    minlength="2" 
+                    maxlength="50"
+                    pattern="[A-Za-zĄČĘĖĮŠŲŪŽąčęėįšųūž\s-]+"
+                  />
+                  <div class="form-text">Neprivaloma, bet rekomenduojama</div>
+                </div>
+
+                <!-- El. paštas -->
+                <div class="mb-3">
+                  <label for="email" class="form-label">
+                    El. paštas <span class="text-danger">*</span>
+                  </label>
+                  <input 
+                    type="email" 
+                    class="form-control form-control-lg" 
+                    id="email" 
+                    name="email" 
+                    placeholder="vardas@pavyzdys.lt" 
+                    required 
+                    maxlength="100"
+                  />
+                  <div class="form-text">Pvz.: jonas@gmail.com</div>
+                  <div class="invalid-feedback">Prašome įvesti galiojantį el. paštą</div>
+                  <div class="valid-feedback">Puiku!</div>
+                </div>
+
+                <!-- Telefonas -->
+                <div class="mb-3">
+                  <label for="tel" class="form-label">
+                    Telefonas <span class="text-danger">*</span>
+                  </label>
+                  <input 
+                    type="tel" 
+                    class="form-control form-control-lg" 
+                    id="tel" 
+                    name="tel" 
+                    pattern="^(\+370|8)[0-9]{8}$" 
+                    placeholder="+37060000000 arba 860000000"
+                    required
+                  />
+                  <div class="form-text">Lietuvos formato: +37060000000 arba 860000000</div>
+                  <div class="invalid-feedback">Neteisingas telefono formatas</div>
+                  <div class="valid-feedback">Telefonas teisingas!</div>
+                </div>
+
+                <!-- Gimimo data -->
+                <div class="mb-3">
+                  <label for="gimimo_data" class="form-label">
+                    Gimimo data <span class="text-danger">*</span>
+                  </label>
+                  <input 
+                    type="date" 
+                    class="form-control form-control-lg" 
+                    id="gimimo_data" 
+                    name="gimimo_data" 
+                    min="1920-01-01" 
+                    max="2010-12-31"
+                    required
+                  />
+                  <div class="form-text">Turite būti vyresni nei 18 metų</div>
+                  <div class="invalid-feedback">Prašome įvesti gimimo datą (18+)</div>
+                </div>
+                
+              </fieldset>
+
+              <!-- Klasikos paslauga fieldset -->
+              <fieldset class="border border-secondary rounded p-4 mb-4">
+                <legend class="text-warning fw-bold fs-5 px-2">Klasikos paslauga</legend>
+                
+                <!-- Automobilio modelis -->
+                <div class="mb-3">
+                  <label for="modelis" class="form-label">
+                    Automobilio modelis <span class="text-danger">*</span>
+                  </label>
+                  <select class="form-select form-select-lg" id="modelis" name="modelis" required style="background-color: #2d2d2d; color: #f5f5f5; border-color: #444;">
+                    <option value="" style="background-color: #2d2d2d; color: #f5f5f5;">— Pasirinkite modelį —</option>
+                    <option value="bmw-e30" style="background-color: #2d2d2d; color: #f5f5f5;">BMW E30</option>
+                    <option value="mb-w123" style="background-color: #2d2d2d; color: #f5f5f5;">Mercedes-Benz W123</option>
+                    <option value="bmw-e36" style="background-color: #2d2d2d; color: #f5f5f5;">BMW E36</option>
+                    <option value="vw-beetle" style="background-color: #2d2d2d; color: #f5f5f5;">VW Beetle</option>
+                    <option value="fiat-500" style="background-color: #2d2d2d; color: #f5f5f5;">Fiat 500</option>
+                    <option value="porsche-911" style="background-color: #2d2d2d; color: #f5f5f5;">Porsche 911 (klasikinis)</option>
+                    <option value="kitas" style="background-color: #2d2d2d; color: #f5f5f5;">Kitas modelis</option>
+                  </select>
+                  <div class="form-text">Pasirinkite savo automobilio modelį</div>
+                  <div class="invalid-feedback">Pasirinkite modelį</div>
+                </div>
+
+                <!-- Kitas modelis (conditional) -->
+                <div class="mb-3 d-none" id="kitas-modelis-group">
+                  <label for="kitas-modelis" class="form-label">
+                    Įveskite automobilio modelį <span class="text-danger">*</span>
+                  </label>
+                  <input 
+                    type="text" 
+                    class="form-control form-control-lg" 
+                    id="kitas-modelis" 
+                    name="kitas-modelis" 
+                    placeholder="Pvz.: Volvo 240, Lancia Delta, Alfa Romeo Spider..." 
+                    minlength="2" 
+                    maxlength="100"
+                  />
+                  <div class="form-text">Nurodykite automobilio markę ir modelį</div>
+                  <div class="invalid-feedback">Įveskite modelį</div>
+                </div>
+
+                <!-- Reikalinga paslauga (checkboxes) -->
+                <div class="mb-3">
+                  <label class="form-label">
+                    Reikalinga paslauga (pasirinkite bent vieną) <span class="text-danger">*</span>
+                  </label>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="paslauga" value="apziura" id="paslauga-apziura">
+                    <label class="form-check-label" for="paslauga-apziura">
+                      Apžiūra ir diagnostika (50-100 €)
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="paslauga" value="restauracija" id="paslauga-restauracija">
+                    <label class="form-check-label" for="paslauga-restauracija">
+                      Restauracija (2000-10000 €)
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="paslauga" value="korozijos-prevencija" id="paslauga-korozija">
+                    <label class="form-check-label" for="paslauga-korozija">
+                      Korozijos prevencija (100-500 €)
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="paslauga" value="transportavimas" id="paslauga-transport">
+                    <label class="form-check-label" for="paslauga-transport">
+                      Transportavimas (200-800 €)
+                    </label>
+                  </div>
+                  <div class="form-text">Pasirinkite visas tinkamas paslaugas</div>
+                  <div class="invalid-feedback" id="checkbox-error">Pasirinkite bent vieną paslaugą</div>
+                </div>
+
+                <!-- Biudžetas -->
+                <div class="mb-3">
+                  <label for="biudzetas" class="form-label">
+                    Planuojamas biudžetas (€) <span class="text-danger">*</span>
+                  </label>
+                  <input 
+                    type="number" 
+                    class="form-control form-control-lg" 
+                    id="biudzetas" 
+                    name="biudzetas" 
+                    min="50" 
+                    max="100000" 
+                    step="50"
+                    value="1000"
+                    required
+                  />
+                  <div class="form-text">Įveskite sumą eurais (50-100000 €)</div>
+                  <div class="invalid-feedback">Biudžetas turi būti 50-100000 €</div>
+                </div>
+
+                <!-- Pakaitinis automobilis (radio) -->
+                <div class="mb-3">
+                  <label class="form-label">
+                    Reikalingas pakaitinis automobilis? <span class="text-danger">*</span>
+                  </label>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="pakaitinis" id="pakaitinis-taip" value="taip" required>
+                    <label class="form-check-label" for="pakaitinis-taip">
+                      Taip, reikia pakaitinio (+30 €/dienai)
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="pakaitinis" id="pakaitinis-ne" value="ne">
+                    <label class="form-check-label" for="pakaitinis-ne">
+                      Ne, nereikia pakaitinio
+                    </label>
+                  </div>
+                  <div class="invalid-feedback">Pasirinkite vieną variantą</div>
+                </div>
+
+                <!-- Nuotraukos -->
+                <div class="mb-3">
+                  <label for="foto" class="form-label">Automobilio nuotraukos</label>
+                  <input 
+                    class="form-control form-control-lg" 
+                    type="file" 
+                    id="foto" 
+                    name="foto" 
+                    accept="image/jpeg,image/jpg,image/png,image/webp" 
+                    multiple
+                  />
+                  <div class="form-text">Galite įkelti iki 5 nuotraukų (JPG, PNG, WEBP, maks. 5MB kiekviena)</div>
+                </div>
+
+                <!-- Pastabos -->
+                <div class="mb-3">
+                  <label for="pastabos" class="form-label">Papildoma informacija ir pastabos</label>
+                  <textarea 
+                    class="form-control form-control-lg" 
+                    id="pastabos" 
+                    name="pastabos" 
+                    rows="5" 
+                    maxlength="1000"
+                    placeholder="Trumpai aprašykite automobilio būklę, pageidavimus ir specialius poreikius..."
+                  ></textarea>
+                  <div class="form-text">Iki 1000 simbolių. Neprivaloma, bet labai rekomenduojama.</div>
+                </div>
+
+                <!-- Sutikimas -->
+                <div class="mb-3 form-check">
+                  <input class="form-check-input" type="checkbox" id="sutikimas" name="sutikimas" required>
+                  <label class="form-check-label" for="sutikimas">
+                    <span class="text-danger">*</span> Sutinku su <a href="#" target="_blank" class="text-warning">privatumo politika</a> ir <a href="#" target="_blank" class="text-warning">sąlygomis</a>
+                  </label>
+                  <div class="invalid-feedback">Turite sutikti su sąlygomis</div>
+                </div>
+                
+              </fieldset>
+
+              <!-- ============================================
+                   CSS SECRETS TECHNIKA #3: PARALLELOGRAM BUTTON
+                   Šaltinis: "CSS Secrets" Chapter 6 - User Experience
+                   Aprašymas: Lygiagretainio formos submit mygtukas
+                   Kodėl: Išsiskiriantis, modernaus dizaino mygtukas
+                   ============================================ -->
+              <!-- Form Actions -->
+              <div class="d-grid gap-3 d-md-flex justify-content-md-start">
+                <button type="submit" class="btn-parallelogram px-5" style="border: none; cursor: pointer;">
+                  Pateikti užsakymą
+                </button>
+                <button type="reset" class="btn btn-secondary btn-lg px-5">
+                  Išvalyti formą
+                </button>
+              </div>
+              
+            </form>
+          </div>
+        </section>
+
+        <!-- Daugiau informacijos -->
+        <section class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h2 class="card-title">Daugiau informacijos apie užsakymą</h2>
+            <p>Užpildykite formą kuo tiksliau – tai padės mums greičiau įvertinti darbų apimtį. Pridedame papildomus patarimus:</p>
+            
+            <h3 class="text-warning mt-4">Ko mes tikimės iš kliento</h3>
+            <ul>
+              <li><strong>Išsamus problemos aprašymas</strong> – Kuo daugiau informacijos, tuo tikslesnis įvertinimas</li>
+              <li><strong>Kokybiškos nuotraukos</strong> – Fotografuokite iš visų pusių, įskaitant problemingas vietas</li>
+              <li><strong>Patikimi kontaktai</strong> – Užtikrinkite, kad galime su jumis susisiekti</li>
+              <li><strong>Pageidaujamas laikotarpis</strong> – Nurodykite, kada norėtumėte pradėti darbus</li>
+              <li><strong>Modelio informacija</strong> – Jei žinote VIN kodą, metų gamybos ir komplektaciją – nurodykite</li>
+            </ul>
+            
+            <div class="alert alert-info mt-3" role="alert">
+              <strong>Atsakymo laikas:</strong> Po pateikimo mes susisieksime per <strong>24-48 valandas</strong> darbo dienomis su preliminariu įvertinimu ir tolimesniais žingsniais.
+            </div>
+          </div>
+        </section>
+
+        <!-- Kontaktai -->
+        <section class="card shadow-lg mb-4 fade-in" id="kontaktai">
+          <div class="card-body">
+            <h1 class="card-title">Kontaktai</h1>
+            <address class="mb-4">
+              <strong>Oldtimerių dirbtuvės „Klasika"</strong><br>
+              Mechanikų g. 3, LT-01001 Vilnius<br>
+              El. paštas: <a href="mailto:info@oldtimeriai.lt" class="text-warning">info@oldtimeriai.lt</a><br>
+              Tel.: <a href="tel:+37060000000" class="text-warning">+370 600 00000</a>
+            </address>
+
+            <h2 class="card-title">Darbo laikas</h2>
+            <div class="table-responsive">
+              <table class="table table-dark table-striped">
+                <tbody>
+                  <tr><th scope="row">Pirmadienis–Penktadienis</th><td>08:00–17:00</td></tr>
+                  <tr><th scope="row">Šeštadienis</th><td>10:00–14:00</td></tr>
+                  <tr><th scope="row">Sekmadienis</th><td class="text-danger">Nedirbame</td></tr>
+                </tbody>
+              </table>
+            </div>
+            
+            <div class="alert alert-warning mt-3" role="alert">
+              <strong>Pastaba:</strong> Apsilankymas dirbtuvėse galimas tik susitarus iš anksto.
+            </div>
+          </div>
+        </section>
+        
+      </main>
+
+      <!-- Sidebar -->
+      <aside class="col-lg-4">
+        
+        <!-- D.U.K. -->
+        <div class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h2 class="card-title">D.U.K.</h2>
+            <div class="accordion accordion-flush" id="accordionFAQ">
+              
+              <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed bg-dark text-light" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                    Kaip paruošti oldtimerį žiemai?
+                  </button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                  <div class="accordion-body">
+                    Plovimas, konservantas, akumuliatoriaus priežiūra, padangų slėgis, sausas garažas. Rekomenduojama naudoti specialius purškalus korozijai.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed bg-dark text-light" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                    Ar verta daryti „matching numbers" restauraciją?
+                  </button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                  <div class="accordion-body">
+                    Jei siekiama vertės ir autentiškumo – taip. „Matching numbers" reiškia, kad visi automobilio komponentai atitinka gamyklinius numerius. Tai didina kainą 20–50%.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed bg-dark text-light" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                    Kiek dažnai keisti alyvą klasikiniame automobilyje?
+                  </button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                  <div class="accordion-body">
+                    Rekomenduojama bent kartą per metus arba kas 5000–7000 km. Naudokite originalią alyvą, pvz., Castrol Classic.
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h3 class="card-title">Prisijunkite prie mūsų naujienlaiškio</h3>
+            <p>Gaukite naujienas apie oldtimerių patarimus, renginius ir specialius pasiūlymus.</p>
+            <form action="#" method="post" id="newsletter-form">
+              <div class="mb-3">
+                <label for="sidebar-email" class="form-label">El. paštas:</label>
+                <input type="email" class="form-control" id="sidebar-email" placeholder="Įveskite savo el. paštą" required>
+              </div>
+              <button type="submit" class="btn btn-warning w-100">Prisijungti</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Naudingi resursai -->
+        <div class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h3 class="card-title">Naudingi resursai</h3>
+            <ul class="list-unstyled">
+              <li class="mb-2">▸ <a href="https://www.retroautoklubas.lt" target="_blank" class="text-warning">Retro Auto Klubas</a></li>
+              <li class="mb-2">▸ <a href="https://www.oldtimerforum.com" target="_blank" class="text-warning">Oldtimer Forum</a></li>
+              <li class="mb-2">▸ <a href="https://www.autoplius.lt/oldtimer" target="_blank" class="text-warning">Autoplius.lt</a></li>
+              <li class="mb-2">▸ <a href="https://www.hagerty.com/valuation-tools" target="_blank" class="text-warning">Hagerty Vertinimas</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Mūsų komanda -->
+        <div class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h3 class="card-title">Mūsų komanda</h3>
+            <p>Mes esame aistringi oldtimerių entuziastai su 20+ metų patirtimi:</p>
+            <ul class="list-unstyled">
+              <li class="mb-3">
+                <strong class="text-warning">Jonas Petraitis</strong><br>
+                <small>Pagrindinis mechanikas, BMW. 15 metų patirtis.</small>
+              </li>
+              <li class="mb-3">
+                <strong class="text-warning">Ana Žukauskaitė</strong><br>
+                <small>Renginių koordinatorė.</small>
+              </li>
+              <li class="mb-3">
+                <strong class="text-warning">Petras Vaitkus</strong><br>
+                <small>Korozijos prevencija.</small>
+              </li>
+            </ul>
+            <div class="alert alert-warning" role="alert">
+              <small>Susisiekite per anketą!</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mūsų paslaugos -->
+        <div class="card shadow-lg mb-4 fade-in">
+          <div class="card-body">
+            <h3 class="card-title">Mūsų paslaugos</h3>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item bg-dark text-light">
+                <strong>Apžiūra ir diagnostika</strong><br>
+                <small>Nuo 50 €</small>
+              </li>
+              <li class="list-group-item bg-dark text-light">
+                <strong>Restauracija</strong><br>
+                <small>2000–10000 €</small>
+              </li>
+              <li class="list-group-item bg-dark text-light">
+                <strong>Korozijos prevencija</strong><br>
+                <small>Nuo 100 €</small>
+              </li>
+              <li class="list-group-item bg-dark text-light">
+                <strong>Transportavimas</strong><br>
+                <small>Nuo 200 €</small>
+              </li>
+            </ul>
+          </div>
+        </div>
+        
+      </aside>
+      
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light py-4 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-8">
+          <h3 class="text-warning">Apie projektą</h3>
+          <p>Ši svetainė skirta klasikinių automobilių entuziastams. Rasite technikos patarimus, renginių informaciją ir galėsite registruotis į susitikimus.</p>
+          <p>&copy; 2025 · <a href="#virsus" class="text-warning text-decoration-none">Grįžti į viršų</a></p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="text-warning">Naudingos nuorodos</h3>
+          <ul class="list-unstyled">
+            <li><a href="https://www.classicandsportscar.com" target="_blank" class="text-light text-decoration-none">Classic & Sports Car</a></li>
+            <li><a href="https://www.hagerty.com" target="_blank" class="text-light text-decoration-none">Hagerty</a></li>
+            <li><a href="https://www.classiccarrestorationclub.com" target="_blank" class="text-light text-decoration-none">Classic Car Restoration</a></li>
+            <li><a href="https://bringatrailer.com" target="_blank" class="text-light text-decoration-none">Bring a Trailer</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" 
+          integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+
+  <script>
+    // Bootstrap Form Validation
+    (() => {
+      'use strict';
+      const form = document.getElementById('order-form');
+      const checkboxes = form.querySelectorAll('input[name="paslauga"]');
+      
+      // Custom checkbox validation
+      const validateCheckboxes = () => {
+        const checked = Array.from(checkboxes).some(cb => cb.checked);
+        checkboxes.forEach(cb => {
+          if (!checked) {
+            cb.setCustomValidity('Pasirinkite bent vieną paslaugą');
+          } else {
+            cb.setCustomValidity('');
+          }
+        });
+      };
+      
+      checkboxes.forEach(cb => cb.addEventListener('change', validateCheckboxes));
+
+      // Age validation (18+)
+      const birthDateInput = document.getElementById('gimimo_data');
+      birthDateInput.addEventListener('change', () => {
+        const birthDate = new Date(birthDateInput.value);
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const monthDiff = today.getMonth() - birthDate.getMonth();
+        
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+          age--;
+        }
+        
+        if (age < 18) {
+          birthDateInput.setCustomValidity('Turite būti vyresni nei 18 metų');
+        } else {
+          birthDateInput.setCustomValidity('');
+        }
+      });
+
+      // File validation
+      const fileInput = document.getElementById('foto');
+      fileInput.addEventListener('change', (e) => {
+        const files = e.target.files;
+        const maxSize = 5 * 1024 * 1024; // 5MB
+        const maxFiles = 5;
+        
+        if (files.length > maxFiles) {
+          fileInput.setCustomValidity(`Galite įkelti ne daugiau nei ${maxFiles} nuotraukas`);
+          return;
+        }
+        
+        for (let file of files) {
+          if (file.size > maxSize) {
+            fileInput.setCustomValidity(`Failas "${file.name}" per didelis. Maks: 5MB`);
+            return;
+          }
+        }
+        fileInput.setCustomValidity('');
+      });
+
+      // Show/hide "Kitas modelis" field
+      const modelisSelect = document.getElementById('modelis');
+      const kitasGroup = document.getElementById('kitas-modelis-group');
+      const kitasInput = document.getElementById('kitas-modelis');
+      
+      modelisSelect.addEventListener('change', () => {
+        if (modelisSelect.value === 'kitas') {
+          kitasGroup.classList.remove('d-none');
+          kitasInput.setAttribute('required', 'required');
+        } else {
+          kitasGroup.classList.add('d-none');
+          kitasInput.removeAttribute('required');
+          kitasInput.value = '';
+        }
+      });
+
+      // Form submission
+      form.addEventListener('submit', (event) => {
+        validateCheckboxes();
+        
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        } else {
+          event.preventDefault();
+          alert('Ačiū! Jūsų užsakymas sėkmingai pateiktas. Susisieksime per 24-48 valandas.');
+          form.reset();
+          kitasGroup.classList.add('d-none');
+        }
+        
+        form.classList.add('was-validated');
+      }, false);
+    })();
+
+    // Newsletter
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('sidebar-email').value.trim();
+      if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('Ačiū! Jūs prisijungėte prie naujienlaiškio.');
+        document.getElementById('sidebar-email').value = '';
+      }
+    });
+
+    // Fade-in
+    const faders = document.querySelectorAll('.fade-in');
+    const checkFaders = () => {
+      faders.forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 50) el.classList.add('visible');
+      });
+    };
+    window.addEventListener('scroll', checkFaders);
+    window.addEventListener('load', checkFaders);
+    checkFaders();
+
+    // Smooth scroll
+    document.querySelectorAll('a[href="#virsus"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+<!-- Custom JavaScript -->
+<script src="page-transitions.js"></script>
+</body>
+</html>
